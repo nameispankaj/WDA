@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Local NAD Arrival UI fixture (not Jot ERP)</title>
+    <style>
+      body { font: 14px sans-serif; margin: 24px; }
+      label { display: block; margin-top: 10px; }
+      input, select, textarea, button { margin: 4px; padding: 5px; }
+      [role="listbox"][hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>NAD Report</h1>
+      <h2>Arrival</h2>
+      <button role="tab" aria-selected="true">Main</button>
+      <form aria-label="NAD Arrival Main fixture">
+        <label for="vessel">Vessel</label>
+        <input id="vessel" value="MV TEST FIXTURE" readonly>
+
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+
+        <label for="voyage">Voyage Number</label>
+        <select id="voyage" required>
+          <option value="">Select</option>
+          <option value="V-101">V-101</option>
+          <option value="V-102">V-102</option>
+        </select>
+
+        <span id="cargo-label">Vessel Cargo State</span>
+        <button id="cargo" type="button" role="combobox" aria-labelledby="cargo-label" aria-controls="cargo-options" aria-expanded="false">Select cargo state</button>
+        <div id="cargo-options" role="listbox" hidden>
+          <div role="option">Laden</div>
+          <div role="option">Ballast</div>
+          <div role="option">In Port</div>
+        </div>
+
+        <label for="utc-hour">UTC Hour</label>
+        <select id="utc-hour"><option value="">Select</option><option>08</option><option>09</option></select>
+        <label for="utc-minute">UTC Minute</label>
+        <select id="utc-minute"><option value="">Select</option><option>00</option><option>30</option></select>
+        <label for="port">Arrival Port</label>
+        <select id="port"><option value="">Select</option><option>Rotterdam</option><option>Singapore</option></select>
+        <label for="density">Water Density</label>
+        <input id="density" type="number" step="0.001" required>
+
+        <fieldset>
+          <legend>Report Applicable to EU-MRV?</legend>
+          <label><input type="radio" name="euMrv" value="Yes">Yes</label>
+          <label><input type="radio" name="euMrv" value="No">No</label>
+        </fieldset>
+
+        <label for="fwd">Draft – Fwd (mtrs)</label>
+        <input id="fwd" type="number" step="0.1">
+        <label for="mid">Draft – Mid (mtrs)</label>
+        <input id="mid" type="number" step="0.1">
+        <label for="aft">Draft – Aft (mtrs)</label>
+        <input id="aft" type="number" step="0.1">
+        <label for="tugs">Tugs Usage Number</label>
+        <input id="tugs" type="text">
+        <label for="remarks">Remarks</label>
+        <textarea id="remarks" maxlength="240"></textarea>
+      </form>
+    </main>
+    <script>
+      window.chrome = { runtime: { onMessage: { addListener() {} } } };
+      let controlledRemarks = "";
+      document.getElementById("remarks").addEventListener("input", (event) => {
+        controlledRemarks = event.target.value;
+      });
+      const combo = document.getElementById("cargo");
+      const listbox = document.getElementById("cargo-options");
+      combo.addEventListener("click", () => {
+        const open = combo.getAttribute("aria-expanded") !== "true";
+        combo.setAttribute("aria-expanded", String(open));
+        listbox.hidden = !open;
+      });
+      combo.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          combo.setAttribute("aria-expanded", "false");
+          listbox.hidden = true;
+        }
+      });
+      listbox.querySelectorAll('[role="option"]').forEach((option) => option.addEventListener("click", () => {
+        combo.textContent = option.textContent;
+        combo.setAttribute("aria-expanded", "false");
+        listbox.hidden = true;
+      }));
+    </script>
+    <script src="../../modules/nad/arrival.js"></script>
+    <script src="../../modules/nad/nadValidator.js"></script>
+    <script src="../../content/reactAdapter.js"></script>
+    <script src="../../content/dropdownHandler.js"></script>
+    <script src="../../content/datePickerHandler.js"></script>
+    <script src="../../content/formDetector.js"></script>
+    <script src="../../content/formFiller.js"></script>
+    <script src="../../content/content.js"></script>
+  </body>
+</html>

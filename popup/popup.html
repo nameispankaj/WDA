@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jot ERP Test Data Generator</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">J</div>
+      <div>
+        <h1>Jot ERP Test Data Generator</h1>
+        <p>Prepare synthetic values. You stay in control.</p>
+      </div>
+    </header>
+
+    <section class="card status-card" aria-live="polite">
+      <div class="section-title"><h2>Current page</h2><span id="connectionBadge" class="badge muted">Not detected</span></div>
+      <p id="pageStatus" class="status-text">Configure the exact Jot ERP HTTPS origin, then detect the form.</p>
+      <p id="formName" class="subtle"></p>
+      <button id="detectButton" class="button secondary">Detect form</button>
+    </section>
+
+    <details class="card" open>
+      <summary><span>Gemini &amp; site settings</span></summary>
+      <div class="settings">
+        <label for="originInput">Jot ERP origin <span class="hint">Exact HTTPS origin; path is ignored.</span></label>
+        <input id="originInput" type="url" placeholder="https://erp.example.com" autocomplete="url">
+        <label for="apiKeyInput">Gemini API key <span class="hint">Stored locally in this Chrome profile.</span></label>
+        <input id="apiKeyInput" type="password" placeholder="Paste your own API key" autocomplete="off">
+        <label for="modelInput">Model <span class="hint">Leave blank to discover an available Flash model.</span></label>
+        <input id="modelInput" type="text" placeholder="Auto-discover available model" autocomplete="off">
+        <div class="button-row">
+          <button id="saveSettingsButton" class="button secondary">Save settings</button>
+          <button id="testConnectionButton" class="button tertiary">Test Gemini</button>
+        </div>
+        <p id="settingsStatus" class="message" aria-live="polite"></p>
+        <p class="notice">The API key is stored in client-side extension storage, not a secure backend vault. Field labels and visible dropdown choices are sent to Google Gemini when generating. Do not use this with confidential or personal data.</p>
+      </div>
+    </details>
+
+    <section class="card">
+      <h2>Generate test data</h2>
+      <label for="profileSelect">Testing profile</label>
+      <select id="profileSelect">
+        <option>Normal Data</option>
+        <option>Boundary Data</option>
+        <option>Negative Data</option>
+        <option>Missing Data</option>
+      </select>
+      <label class="consent"><input id="metadataConsent" type="checkbox"> I understand field labels and visible dropdown choices are sent to Gemini.</label>
+      <button id="generateButton" class="button primary" disabled>Generate data</button>
+      <p class="hint">Business limits are not assumed. Negative values are never submitted automatically.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>Preview</h2><span id="previewCount" class="subtle"></span></div>
+      <div id="preview" class="preview empty">Detect a supported form to begin.</div>
+      <div class="button-row">
+        <button id="fillButton" class="button primary" disabled>Fill form</button>
+        <button id="clearButton" class="button secondary" disabled>Clear preview</button>
+      </div>
+      <label class="consent overwrite"><input id="replaceExisting" type="checkbox"> Replace existing values (also permits clearing values)</label>
+      <p id="fillStatus" class="message" aria-live="polite"></p>
+    </section>
+
+    <p class="footer">This extension never saves, submits, approves, or triggers workflows.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>
